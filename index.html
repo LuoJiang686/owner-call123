@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <div id="register" style="display:none;">
+    <h3>首次使用，请登记</h3>
+    <input id="plate" placeholder="车牌号"><br><br>
+    <input id="phone" placeholder="手机号" type="tel"><br><br>
+    <button onclick="saveInfo()">保存</button>
+  </div>
+  <div id="call" style="display:none; text-align:center; margin-top:50px;">
+    <p id="ownerInfo"></p>
+    <a id="callBtn" href="#" style="font-size:24px; padding:15px 30px; background:#07C160; color:white; text-decoration:none; border-radius:8px;">拨打电话</a>
+  </div>
+  <script>
+    const savedPhone = localStorage.getItem('ownerPhone');
+    const savedPlate = localStorage.getItem('ownerPlate');
+    if (savedPhone) {
+      document.getElementById('call').style.display = 'block';
+      document.getElementById('ownerInfo').innerText = `车牌：${savedPlate}`;
+      document.getElementById('callBtn').href = 'tel:' + savedPhone;
+    } else {
+      document.getElementById('register').style.display = 'block';
+    }
+    function saveInfo() {
+      const phone = document.getElementById('phone').value.trim();
+      const plate = document.getElementById('plate').value.trim();
+      if (!phone || !plate) { alert('请填写完整'); return; }
+      localStorage.setItem('ownerPhone', phone);
+      localStorage.setItem('ownerPlate', plate);
+      location.reload();
+    }
+  </script>
+</body>
+</html>
